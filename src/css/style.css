@@ -1,55 +1,47 @@
-/* importando fontes */
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+/* importando fonte */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
 
-/* variaveis de css */
-:root{
+:root {
     --cor-primaria: #eb4034;
-    --cor-secundaria: #f4655b;
-    --verde-escuro: #2e7d6a;
     --bg-color: rgb(255, 255, 245);
-    --preto: #000;
     --branco: #fff;
+    --preto: #000;
 }
 
-/* reseta todo o css do projeto */
-*{
-    margin: 0; /* zera a margin */
-    padding: 0; /* zera o padding */
-    box-sizing: border-box; /* lida com espacos */
-    scrollbar-width: none; /* tira a poha da barra de rolagemm do lado direito da pagina */
-    font-family: "Open Sans", sans-serif; /* define fonte padrao */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
 }
 
-/* rolagem suave */
 html {
     scroll-behavior: smooth;
 }
 
-/* espaco de padding na esquerda e na direita */
-.padding-padrao{
+.padding-padrao {
     padding: 0 50px;
 }
 
-/* CABECALHO */
-.header{
-    display: flex; /* deixa o bloco flexivel*/
-    align-items: center; /* alinha os elementos na vertical */
-    position: fixed;/* define a posicao */
-    top: 0; /* fica preso no top */
-    left: 0; /* fica preso no top */
-    width: 100%; /* define a largura */
-    height: 80px; /* define a altura */
+/* CABEÇALHO */
+.header {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
     background-color: var(--bg-color);
-    box-shadow: 0 2px 6px var(--cor-primaria); /* sombra leve */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
 }
 
 .menu-btn {
-    width: 46px;
+    min-width: 46px;
     height: 46px;
     border-radius: 10px;
     border: 1px solid var(--cor-primaria);
-    box-shadow: 0 2px 6px var(--cor-primaria); /* sombra leve */
-
     background: transparent;
     display: grid;
     place-items: center;
@@ -58,76 +50,115 @@ html {
 }
 
 .menu-btn:active {
-    transform: scale(.98);
+    transform: scale(.95);
 }
 
-/* hamburguer */
-.hamb {
-    width: 24px;
-    height: 16px;
-    display: grid;
-    gap: 4px;
-    align-content: center;
-}
-
-.hamb span {
-    display: block;
-    height: 2px;
-    background: var(--cor-primaria); /* cor do tema nas linhas */
-    border-radius: 2px;
-    transition: transform .35s ease, opacity .35s ease;
-}
-
-/* animacao ao abrir */
-.menu-open .hamb .l1 {
-    transform: translateY(6px) rotate(45deg);
-}
-
-.menu-open .hamb .l2 {
-    opacity: 0;
-    transform: scaleX(.2);
-}
-
-.menu-open .hamb .l3 {
-    transform: translateY(-6px) rotate(-45deg);
-}
-
-.ajuste-titulo{
+.ajuste-titulo {
+    flex: 1;
     display: flex;
-    width: 100%;
+    justify-content: center;
 }
-.titulo-header{
+
+.titulo-header {
     color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+/* MENU LATERAL */
+.menu {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    margin-top: 80px;
+    /* escondido */
+    align-items: center;
+    width: 250px;
+    height: 100vh;
+    background-color: var(--cor-primaria);
+    transition: left 0.6s ease-in-out;
+    z-index: 20;
+}
+
+    /* display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* 2 colunas *
+    align-content: start;
+    padding: 100px 20px 20px;
+    gap: 12px;
+    transition: left 0.3s ease;
+    z-index: 20; */
+
+.menu.open {
+    left: 0;
+    /* aparece */
+}
+
+.menu-lista{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 16px;
+    gap: 16px;
+    list-style-type: none;
+}
+
+.menu-item{
+    display: flex;
+    width: 95px;
+    height: 95px;
+    border-radius: 10px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
     margin: 0 auto;
+    background-color: var(--bg-color);
 }
 
-
-
-
-@media screen and (max-width: 480px) {
-    .titulo-header{
-        justify-content: center;
-        font-size: 22px;
-        white-space: nowrap;
-    }
+.menu-item a{
+    text-decoration: none;
+    color: var(--cor-primaria);
 }
 
-@media screen and (max-width: 768px) {
+/* .menu a {
+    background: var(--branco);
+    color: var(--cor-primaria);
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease;
+} */
+
+/* .menu a:hover {
+    background: #ffeaea;
+} */
+
+/* FUNDO ESCURO */
+.overlay {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 15;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.show {
+    display: block;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
     .padding-padrao {
         padding: 0 20px;
     }
-    
-    .titulo-header{
-        justify-content: center;
-        font-size: auto;
-        white-space: nowrap;
-    }
 }
 
-@media screen and (max-width: 1120px) {
-    .titulo-header{
-        justify-content: center;
-        font-size: auto;
-        white-space: nowrap;
+@media (max-width: 480px) {
+    .titulo-header {
+        font-size: 18px;
     }
 }
