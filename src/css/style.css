@@ -1,0 +1,133 @@
+/* importando fontes */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+/* variaveis de css */
+:root{
+    --cor-primaria: #eb4034;
+    --cor-secundaria: #f4655b;
+    --verde-escuro: #2e7d6a;
+    --bg-color: rgb(255, 255, 245);
+    --preto: #000;
+    --branco: #fff;
+}
+
+/* reseta todo o css do projeto */
+*{
+    margin: 0; /* zera a margin */
+    padding: 0; /* zera o padding */
+    box-sizing: border-box; /* lida com espacos */
+    scrollbar-width: none; /* tira a poha da barra de rolagemm do lado direito da pagina */
+    font-family: "Open Sans", sans-serif; /* define fonte padrao */
+}
+
+/* rolagem suave */
+html {
+    scroll-behavior: smooth;
+}
+
+/* espaco de padding na esquerda e na direita */
+.padding-padrao{
+    padding: 0 50px;
+}
+
+/* CABECALHO */
+.header{
+    display: flex; /* deixa o bloco flexivel*/
+    align-items: center; /* alinha os elementos na vertical */
+    position: fixed;/* define a posicao */
+    top: 0; /* fica preso no top */
+    left: 0; /* fica preso no top */
+    width: 100%; /* define a largura */
+    height: 80px; /* define a altura */
+    background-color: var(--bg-color);
+    box-shadow: 0 2px 6px var(--cor-primaria); /* sombra leve */
+}
+
+.menu-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    border: 1px solid var(--cor-primaria);
+    box-shadow: 0 2px 6px var(--cor-primaria); /* sombra leve */
+
+    background: transparent;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform .18s ease;
+}
+
+.menu-btn:active {
+    transform: scale(.98);
+}
+
+/* hamburguer */
+.hamb {
+    width: 24px;
+    height: 16px;
+    display: grid;
+    gap: 4px;
+    align-content: center;
+}
+
+.hamb span {
+    display: block;
+    height: 2px;
+    background: var(--cor-primaria); /* cor do tema nas linhas */
+    border-radius: 2px;
+    transition: transform .35s ease, opacity .35s ease;
+}
+
+/* animacao ao abrir */
+.menu-open .hamb .l1 {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-open .hamb .l2 {
+    opacity: 0;
+    transform: scaleX(.2);
+}
+
+.menu-open .hamb .l3 {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.ajuste-titulo{
+    display: flex;
+    width: 100%;
+}
+.titulo-header{
+    color: var(--cor-primaria);
+    margin: 0 auto;
+}
+
+
+
+
+@media screen and (max-width: 480px) {
+    .titulo-header{
+        justify-content: center;
+        font-size: 22px;
+        white-space: nowrap;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .padding-padrao {
+        padding: 0 20px;
+    }
+    
+    .titulo-header{
+        justify-content: center;
+        font-size: auto;
+        white-space: nowrap;
+    }
+}
+
+@media screen and (max-width: 1120px) {
+    .titulo-header{
+        justify-content: center;
+        font-size: auto;
+        white-space: nowrap;
+    }
+}
